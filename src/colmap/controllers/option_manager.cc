@@ -1163,6 +1163,7 @@ void OptionManager::AddStereoFusionOptions() {
   }
 
   AddDefaultOption("StereoFusion.mask_path", &stereo_fusion->mask_path);
+  AddDefaultOption("StereoFusion.inject_image_path", &stereo_fusion->inject_image_path); // MOD HERE
   AddDefaultOption("StereoFusion.num_threads", &stereo_fusion->num_threads);
   AddDefaultOption("StereoFusion.max_image_size",
                    &stereo_fusion->max_image_size);

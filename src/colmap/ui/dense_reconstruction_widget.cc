@@ -38,7 +38,8 @@ class StereoOptionsTab : public OptionsWidget {
     if (options->patch_match_stereo->max_image_size == -1) {
       options->patch_match_stereo->max_image_size = 2000;
     }
-
+    AddOptionDirPath(&options->stereo_fusion->inject_image_path,  
+                 "inject_image_path");
     AddOptionInt(
         &options->patch_match_stereo->max_image_size, "max_image_size", -1);
     AddOptionText(&options->patch_match_stereo->gpu_index, "gpu_index");

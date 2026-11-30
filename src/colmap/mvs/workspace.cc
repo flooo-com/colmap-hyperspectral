@@ -101,8 +101,12 @@ const NormalMap& Workspace::GetNormalMap(const int image_idx) {
   return *THROW_CHECK_NOTNULL(normal_maps_.at(image_idx));
 }
 
-std::filesystem::path Workspace::GetBitmapPath(const int image_idx) const {
-  return model_.images.at(image_idx).GetPath();
+std::filesystem::path Workspace::GetBitmapPath(const int image_idx) const { // MOD HERE
+  const auto original_path = model_.images.at(image_idx).GetPath();
+  const auto dir = options_.hyperspectral_bitmap_path.empty() ? original_path.parent_path()
+                                                              : options_.hyperspectral_bitmap_path;
+  return dir / original_path.filename(); // possibility to include suffix check here
+  // return model_.images.at(image_idx).GetPath(); // original line
 }
 
 std::filesystem::path Workspace::GetDepthMapPath(const int image_idx) const {

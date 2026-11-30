@@ -51,6 +51,7 @@ void StereoFusionOptions::Print() const {
 #define PrintOption(option) LOG(INFO) << #option ": " << (option);
   LOG_HEADING2("StereoFusion::Options");
   PrintOption(mask_path);
+  PrintOption(inject_image_path); // MOD HERE
   PrintOption(max_image_size);
   PrintOption(min_num_pixels);
   PrintOption(max_num_pixels);
@@ -131,6 +132,8 @@ void StereoFusion::Run() {
   workspace_options.workspace_path = workspace_path_;
   workspace_options.workspace_format = workspace_format_;
   workspace_options.input_type = input_type_;
+  // Hyperspectral image path option
+  workspace_options.hyperspectral_bitmap_path = options_.inject_image_path;
 
   const auto image_names = ReadTextFileLines(
       workspace_path_ / workspace_options.stereo_folder / "fusion.cfg");
@@ -431,7 +434,7 @@ void StereoFusion::Fuse(const int thread_id,
     // Read the color of the pixel.
     const auto& bitmap_scale = bitmap_scales_.at(image_idx);
     const auto color =
-        workspace_->GetBitmap(image_idx)
+        workspace_->GetBitmap(image_idx)                              // HERE Place to modify the image loading with the hyperspectral ones
             .InterpolateNearestNeighbor(col / bitmap_scale.first,
                                         row / bitmap_scale.second)
             .value_or(BitmapColor<uint8_t>(0));

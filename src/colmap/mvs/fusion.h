@@ -21,6 +21,9 @@ struct StereoFusionOptions {
   // Path for PNG masks. Same format expected as ImageReaderOptions.
   std::filesystem::path mask_path = "";
 
+  // Hyperpsectral image path // MOD HERE
+  std::filesystem::path inject_image_path = "";
+
   // The number of threads to use during fusion.
   int num_threads = -1;
 

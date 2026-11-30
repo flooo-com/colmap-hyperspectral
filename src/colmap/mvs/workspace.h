@@ -36,6 +36,11 @@ class Workspace {
     std::string workspace_format;
     std::string input_type;
     std::string stereo_folder = "stereo";
+
+    // Image path for fyperspectral functionality MOD
+    std::filesystem::path hyperspectral_bitmap_path = ""; // leave empty means use model_ paths
+    // std::string bitmap_suffix = ""; // no sufix implemented now
+
   };
 
   explicit Workspace(const Options& options);
